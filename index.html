@@ -12,6 +12,8 @@
   
     .samples { display: grid; gap: 18px; justify-items: center; padding: 16px; }
     .tile.suit { background: var(--suit-bg); border-color: var(--suit-ink); color: var(--suit-ink); font: 53px Arial, sans-serif; line-height: 1; }
+    .tile.bank { background: #f4d45e; border-color: #806014; color: #806014; }
+    .tile.bank svg { display: block; width: 62px; height: 62px; fill: currentColor; }
   </style>
 </head>
 <body>
@@ -31,6 +33,11 @@
     <div class="tile suit" style="--suit-bg: #f38ab8; --suit-ink: #a52862" title="Heart">♥</div>
     <div class="tile suit" style="--suit-bg: #86c94d; --suit-ink: #336b1e" title="Club">♣</div>
     <div class="tile suit" style="--suit-bg: #f4d45e; --suit-ink: #987415" title="Diamond">♦</div>
+  </div>
+  <div class="tiles" aria-label="Bank space">
+    <div class="tile bank" title="Bank" role="img" aria-label="Bank">
+      <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M9 24L36 7L63 24Z"/><rect x="10" y="26" width="52" height="5"/><rect x="16" y="33" width="10" height="23"/><rect x="31" y="33" width="10" height="23"/><rect x="46" y="33" width="10" height="23"/><rect x="9" y="58" width="54" height="6"/></svg>
+    </div>
   </div>
   </main>
 </body>
