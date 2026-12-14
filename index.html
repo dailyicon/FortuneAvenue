@@ -10,9 +10,12 @@
     .tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
     .tile { box-sizing: border-box; width: 82px; height: 82px; border: 5px solid var(--district, #1765f5); background: var(--owner, #dedede); display: grid; place-items: center; font: 600 25px Arial, sans-serif; color: #303030; }
   
+    .samples { display: grid; gap: 18px; justify-items: center; padding: 16px; }
+    .tile.suit { background: var(--suit-bg); border-color: var(--suit-ink); color: var(--suit-ink); font: 53px Arial, sans-serif; line-height: 1; }
   </style>
 </head>
 <body>
+  <main class="samples">
   <div class="tiles" aria-label="Eight district colors with 5px borders">
     <div class="tile" style="--district: #1765f5" title="Blue district">200</div>
     <div class="tile" style="--district: #ed3030" title="Red district">200</div>
@@ -23,5 +26,12 @@
     <div class="tile" style="--district: #ff49ab" title="Pink district">200</div>
     <div class="tile" style="--district: #00c5df" title="Cyan district">200</div>
   </div>
+  <div class="tiles" aria-label="Four suit spaces">
+    <div class="tile suit" style="--suit-bg: #76c8f1; --suit-ink: #18558a" title="Spade">♠</div>
+    <div class="tile suit" style="--suit-bg: #f38ab8; --suit-ink: #a52862" title="Heart">♥</div>
+    <div class="tile suit" style="--suit-bg: #86c94d; --suit-ink: #336b1e" title="Club">♣</div>
+    <div class="tile suit" style="--suit-bg: #f4d45e; --suit-ink: #987415" title="Diamond">♦</div>
+  </div>
+  </main>
 </body>
 </html>
