@@ -26,8 +26,9 @@
       .tile[data-player] { color: #fff; }
     .board .bank { position: relative; }
     .player-pieces { position: absolute; bottom: 2px; left: 0; right: 0; display: flex; justify-content: center; gap: 1px; pointer-events: none; }
-    .player-piece { box-sizing: border-box; width: min(16px, calc(var(--tile-size) * .19)); aspect-ratio: 1; border: 1.5px solid white; border-radius: 50%; background: var(--piece-color); }
-    .board .bank svg { transform: translateY(-5px) scale(.83); }
+    .player-piece { display: block; width: min(16px, calc(var(--tile-size) * .19)); height: min(23px, calc(var(--tile-size) * .28)); color: var(--piece-color); flex-shrink: 0; }
+    .board .player-pieces .player-piece { width: min(16px, calc(var(--tile-size) * .19)); height: min(23px, calc(var(--tile-size) * .28)); fill: currentColor; stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; }
+    .board .bank svg { transform: translateY(-9px) scale(.76); }
   </style>
 </head>
 <body>
@@ -55,10 +56,10 @@
     <div class="tile bank" style="grid-column:4;grid-row:4;" title="Bank" role="img" aria-label="Bank">
       <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M9 24L36 7L63 24Z"/><rect x="10" y="26" width="52" height="5"/><rect x="16" y="33" width="10" height="23"/><rect x="31" y="33" width="10" height="23"/><rect x="46" y="33" width="10" height="23"/><rect x="9" y="58" width="54" height="6"/></svg>
       <div class="player-pieces" aria-label="Four player pieces at the bank">
-        <span class="player-piece" style="--piece-color:var(--player-red)"></span>
-        <span class="player-piece" style="--piece-color:var(--player-blue)"></span>
-        <span class="player-piece" style="--piece-color:var(--player-green)"></span>
-        <span class="player-piece" style="--piece-color:var(--player-yellow)"></span>
+        <svg class="player-piece" style="--piece-color:var(--player-red)" viewBox="0 0 20 29" role="img" aria-label="red player pawn"><path d="M8 13H12L17 25Q17.5 27 15 27H5Q2.5 27 3 25Z"/><circle cx="10" cy="7" r="5.5"/></svg>
+        <svg class="player-piece" style="--piece-color:var(--player-blue)" viewBox="0 0 20 29" role="img" aria-label="blue player pawn"><path d="M8 13H12L17 25Q17.5 27 15 27H5Q2.5 27 3 25Z"/><circle cx="10" cy="7" r="5.5"/></svg>
+        <svg class="player-piece" style="--piece-color:var(--player-green)" viewBox="0 0 20 29" role="img" aria-label="green player pawn"><path d="M8 13H12L17 25Q17.5 27 15 27H5Q2.5 27 3 25Z"/><circle cx="10" cy="7" r="5.5"/></svg>
+        <svg class="player-piece" style="--piece-color:var(--player-yellow)" viewBox="0 0 20 29" role="img" aria-label="yellow player pawn"><path d="M8 13H12L17 25Q17.5 27 15 27H5Q2.5 27 3 25Z"/><circle cx="10" cy="7" r="5.5"/></svg>
       </div>
     </div>
     <div class="tile" style="grid-column:5;grid-row:4;--district:#ed3030" title="Red district">60</div>
