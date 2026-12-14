@@ -20,6 +20,9 @@
     .board .tile { width: var(--tile-size); height: var(--tile-size); font-size: min(25px, calc(var(--tile-size) * .305)); }
     .board .suit { font-size: min(53px, calc(var(--tile-size) * .646)); }
     .board .tile svg { width: min(62px, calc(var(--tile-size) - 12px)); height: min(62px, calc(var(--tile-size) - 12px)); }
+      :root { --player-red: #d60024; --player-blue: #003cce; --player-green: #008f24; --player-yellow: #fff000; }
+    .ownership-preview { display: grid; justify-items: center; gap: 5px; padding: 0 12px 16px; }
+    .ownership-preview p { margin: 0; font: 12px Arial, sans-serif; color: #666; }
   </style>
 </head>
 <body>
@@ -68,6 +71,15 @@
     <div class="tile" style="grid-column:6;grid-row:7;--district:#ffcf00" title="Yellow district">60</div>
     <div class="tile suit" style="grid-column:7;grid-row:7;--suit-bg:#86c94d;--suit-ink:#336b1e" title="Club">♣</div>
   </main>
+  <section class="ownership-preview" aria-label="Player ownership color samples">
+    <p>Player color samples</p>
+    <div class="tiles">
+      <div class="tile" data-player="red" style="--district:#9333ea;--owner:var(--player-red)" title="Red player">25</div>
+      <div class="tile" data-player="blue" style="--district:#9333ea;--owner:var(--player-blue)" title="Blue player">25</div>
+      <div class="tile" data-player="green" style="--district:#9333ea;--owner:var(--player-green)" title="Green player">25</div>
+      <div class="tile" data-player="yellow" style="--district:#9333ea;--owner:var(--player-yellow)" title="Yellow player">25</div>
+    </div>
+  </section>
   <script>
     // Each new board receives independent, uniformly distributed whole-number shop prices.
     const SHOP_PRICE_MIN = 20;
@@ -80,6 +92,16 @@
       }
     }
     randomizeShopPrices();
+    const PLAYER_COLORS = Object.freeze({"red":"#d60024","blue":"#003cce","green":"#008f24","yellow":"#fff000"});
+    function readableTextColor(hex) {
+      const rgb = hex.slice(1).match(/../g).map(v => parseInt(v, 16) / 255);
+      const linear = rgb.map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+      const luminance = .2126 * linear[0] + .7152 * linear[1] + .0722 * linear[2];
+      return (1.05 / (luminance + .05)) >= ((luminance + .05) / .05) ? '#ffffff' : '#000000';
+    }
+    for (const sample of document.querySelectorAll('.ownership-preview [data-player]')) {
+      sample.style.color = readableTextColor(PLAYER_COLORS[sample.dataset.player]);
+    }
   </script>
 </body>
 </html>
