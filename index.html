@@ -23,6 +23,11 @@
       :root { --player-red: #d60024; --player-blue: #003cce; --player-green: #008f24; --player-yellow: #fff000; }
     .ownership-preview { display: grid; justify-items: center; gap: 5px; padding: 0 12px 16px; }
     .ownership-preview p { margin: 0; font: 12px Arial, sans-serif; color: #666; }
+      .tile[data-player] { color: #fff; }
+    .board .bank { position: relative; }
+    .player-pieces { position: absolute; bottom: 2px; left: 0; right: 0; display: flex; justify-content: center; gap: 1px; pointer-events: none; }
+    .player-piece { box-sizing: border-box; width: min(16px, calc(var(--tile-size) * .19)); aspect-ratio: 1; border: 1.5px solid white; border-radius: 50%; background: var(--piece-color); }
+    .board .bank svg { transform: translateY(-5px) scale(.83); }
   </style>
 </head>
 <body>
@@ -49,6 +54,12 @@
     <div class="tile" style="grid-column:3;grid-row:4;--district:#ed3030" title="Red district">60</div>
     <div class="tile bank" style="grid-column:4;grid-row:4;" title="Bank" role="img" aria-label="Bank">
       <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M9 24L36 7L63 24Z"/><rect x="10" y="26" width="52" height="5"/><rect x="16" y="33" width="10" height="23"/><rect x="31" y="33" width="10" height="23"/><rect x="46" y="33" width="10" height="23"/><rect x="9" y="58" width="54" height="6"/></svg>
+      <div class="player-pieces" aria-label="Four player pieces at the bank">
+        <span class="player-piece" style="--piece-color:var(--player-red)"></span>
+        <span class="player-piece" style="--piece-color:var(--player-blue)"></span>
+        <span class="player-piece" style="--piece-color:var(--player-green)"></span>
+        <span class="player-piece" style="--piece-color:var(--player-yellow)"></span>
+      </div>
     </div>
     <div class="tile" style="grid-column:5;grid-row:4;--district:#ed3030" title="Red district">60</div>
     <div class="tile" style="grid-column:6;grid-row:4;--district:#ed3030" title="Red district">60</div>
@@ -100,7 +111,7 @@
       return (1.05 / (luminance + .05)) >= ((luminance + .05) / .05) ? '#ffffff' : '#000000';
     }
     for (const sample of document.querySelectorAll('.ownership-preview [data-player]')) {
-      sample.style.color = readableTextColor(PLAYER_COLORS[sample.dataset.player]);
+      sample.style.color = '#ffffff';
     }
   </script>
 </body>
