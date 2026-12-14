@@ -14,6 +14,8 @@
     .tile.suit { background: var(--suit-bg); border-color: var(--suit-ink); color: var(--suit-ink); font: 53px Arial, sans-serif; line-height: 1; }
     .tile.bank { background: #f4d45e; border-color: #806014; color: #806014; }
     .tile.bank svg { display: block; width: 62px; height: 62px; fill: currentColor; }
+    .tile.venture { background: #f6a1d5; border-color: #a51b75; color: #a51b75; }
+    .tile.venture svg { display: block; width: 62px; height: 62px; }
   </style>
 </head>
 <body>
@@ -37,6 +39,11 @@
   <div class="tiles" aria-label="Bank space">
     <div class="tile bank" title="Bank" role="img" aria-label="Bank">
       <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M9 24L36 7L63 24Z"/><rect x="10" y="26" width="52" height="5"/><rect x="16" y="33" width="10" height="23"/><rect x="31" y="33" width="10" height="23"/><rect x="46" y="33" width="10" height="23"/><rect x="9" y="58" width="54" height="6"/></svg>
+    </div>
+  </div>
+  <div class="tiles" aria-label="Venture space">
+    <div class="tile venture" title="Venture" role="img" aria-label="Venture">
+      <svg viewBox="0 0 72 72" aria-hidden="true"><g transform="rotate(-15 36 36)"><rect x="17" y="10" width="38" height="52" rx="3" fill="currentColor"/><text x="36" y="36" dominant-baseline="central" text-anchor="middle" fill="#f6a1d5" font-family="Arial, sans-serif" font-size="33" font-weight="700">?</text></g></svg>
     </div>
   </div>
   </main>
