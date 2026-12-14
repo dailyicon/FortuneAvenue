@@ -16,36 +16,57 @@
     .tile.bank svg { display: block; width: 62px; height: 62px; fill: currentColor; }
     .tile.venture { background: #f6a1d5; border-color: #a51b75; color: #a51b75; }
     .tile.venture svg { display: block; width: 62px; height: 62px; }
+      .board { --tile-size: min(82px, calc((100vw - 54px) / 7)); display: grid; grid-template-columns: repeat(7, var(--tile-size)); grid-template-rows: repeat(7, var(--tile-size)); gap: 5px; margin: 12px; }
+    .board .tile { width: var(--tile-size); height: var(--tile-size); font-size: min(25px, calc(var(--tile-size) * .305)); }
+    .board .suit { font-size: min(53px, calc(var(--tile-size) * .646)); }
+    .board .tile svg { width: min(62px, calc(var(--tile-size) - 12px)); height: min(62px, calc(var(--tile-size) - 12px)); }
   </style>
 </head>
 <body>
-  <main class="samples">
-  <div class="tiles" aria-label="Eight district colors with 5px borders">
-    <div class="tile" style="--district: #1765f5" title="Blue district">200</div>
-    <div class="tile" style="--district: #ed3030" title="Red district">200</div>
-    <div class="tile" style="--district: #13bb42" title="Green district">200</div>
-    <div class="tile" style="--district: #ffcf00" title="Yellow district">200</div>
-    <div class="tile" style="--district: #9333ea" title="Purple district">200</div>
-    <div class="tile" style="--district: #ff7900" title="Orange district">200</div>
-    <div class="tile" style="--district: #ff49ab" title="Pink district">200</div>
-    <div class="tile" style="--district: #00c5df" title="Cyan district">200</div>
-  </div>
-  <div class="tiles" aria-label="Four suit spaces">
-    <div class="tile suit" style="--suit-bg: #76c8f1; --suit-ink: #18558a" title="Spade">♠</div>
-    <div class="tile suit" style="--suit-bg: #f38ab8; --suit-ink: #a52862" title="Heart">♥</div>
-    <div class="tile suit" style="--suit-bg: #86c94d; --suit-ink: #336b1e" title="Club">♣</div>
-    <div class="tile suit" style="--suit-bg: #f4d45e; --suit-ink: #987415" title="Diamond">♦</div>
-  </div>
-  <div class="tiles" aria-label="Bank space">
-    <div class="tile bank" title="Bank" role="img" aria-label="Bank">
-      <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M9 24L36 7L63 24Z"/><rect x="10" y="26" width="52" height="5"/><rect x="16" y="33" width="10" height="23"/><rect x="31" y="33" width="10" height="23"/><rect x="46" y="33" width="10" height="23"/><rect x="9" y="58" width="54" height="6"/></svg>
-    </div>
-  </div>
-  <div class="tiles" aria-label="Venture space">
-    <div class="tile venture" title="Venture" role="img" aria-label="Venture">
+  <main class="board" aria-label="First Fortune Avenue board">
+    <div class="tile suit" style="grid-column:1;grid-row:1;--suit-bg:#76c8f1;--suit-ink:#18558a" title="Spade">♠</div>
+    <div class="tile" style="grid-column:2;grid-row:1;--district:#ff7900" title="Orange district">200</div>
+    <div class="tile" style="grid-column:3;grid-row:1;--district:#ff7900" title="Orange district">200</div>
+    <div class="tile venture" style="grid-column:4;grid-row:1;" title="Venture" role="img" aria-label="Venture">
       <svg viewBox="0 0 72 72" aria-hidden="true"><g transform="rotate(-15 36 36)"><rect x="17" y="10" width="38" height="52" rx="3" fill="currentColor"/><text x="36" y="36" dominant-baseline="central" text-anchor="middle" fill="#f6a1d5" font-family="Arial, sans-serif" font-size="33" font-weight="700">?</text></g></svg>
     </div>
-  </div>
+    <div class="tile" style="grid-column:5;grid-row:1;--district:#ff7900" title="Orange district">200</div>
+    <div class="tile" style="grid-column:6;grid-row:1;--district:#ff7900" title="Orange district">200</div>
+    <div class="tile suit" style="grid-column:7;grid-row:1;--suit-bg:#f38ab8;--suit-ink:#a52862" title="Heart">♥</div>
+    <div class="tile" style="grid-column:1;grid-row:2;--district:#9333ea" title="Purple district">200</div>
+    <div class="tile" style="grid-column:4;grid-row:2;--district:#1765f5" title="Blue district">200</div>
+    <div class="tile" style="grid-column:7;grid-row:2;--district:#13bb42" title="Green district">200</div>
+    <div class="tile" style="grid-column:1;grid-row:3;--district:#9333ea" title="Purple district">200</div>
+    <div class="tile" style="grid-column:4;grid-row:3;--district:#1765f5" title="Blue district">200</div>
+    <div class="tile" style="grid-column:7;grid-row:3;--district:#13bb42" title="Green district">200</div>
+    <div class="tile venture" style="grid-column:1;grid-row:4;" title="Venture" role="img" aria-label="Venture">
+      <svg viewBox="0 0 72 72" aria-hidden="true"><g transform="rotate(-15 36 36)"><rect x="17" y="10" width="38" height="52" rx="3" fill="currentColor"/><text x="36" y="36" dominant-baseline="central" text-anchor="middle" fill="#f6a1d5" font-family="Arial, sans-serif" font-size="33" font-weight="700">?</text></g></svg>
+    </div>
+    <div class="tile" style="grid-column:2;grid-row:4;--district:#ed3030" title="Red district">200</div>
+    <div class="tile" style="grid-column:3;grid-row:4;--district:#ed3030" title="Red district">200</div>
+    <div class="tile bank" style="grid-column:4;grid-row:4;" title="Bank" role="img" aria-label="Bank">
+      <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M9 24L36 7L63 24Z"/><rect x="10" y="26" width="52" height="5"/><rect x="16" y="33" width="10" height="23"/><rect x="31" y="33" width="10" height="23"/><rect x="46" y="33" width="10" height="23"/><rect x="9" y="58" width="54" height="6"/></svg>
+    </div>
+    <div class="tile" style="grid-column:5;grid-row:4;--district:#ed3030" title="Red district">200</div>
+    <div class="tile" style="grid-column:6;grid-row:4;--district:#ed3030" title="Red district">200</div>
+    <div class="tile venture" style="grid-column:7;grid-row:4;" title="Venture" role="img" aria-label="Venture">
+      <svg viewBox="0 0 72 72" aria-hidden="true"><g transform="rotate(-15 36 36)"><rect x="17" y="10" width="38" height="52" rx="3" fill="currentColor"/><text x="36" y="36" dominant-baseline="central" text-anchor="middle" fill="#f6a1d5" font-family="Arial, sans-serif" font-size="33" font-weight="700">?</text></g></svg>
+    </div>
+    <div class="tile" style="grid-column:1;grid-row:5;--district:#9333ea" title="Purple district">200</div>
+    <div class="tile" style="grid-column:4;grid-row:5;--district:#1765f5" title="Blue district">200</div>
+    <div class="tile" style="grid-column:7;grid-row:5;--district:#13bb42" title="Green district">200</div>
+    <div class="tile" style="grid-column:1;grid-row:6;--district:#9333ea" title="Purple district">200</div>
+    <div class="tile" style="grid-column:4;grid-row:6;--district:#1765f5" title="Blue district">200</div>
+    <div class="tile" style="grid-column:7;grid-row:6;--district:#13bb42" title="Green district">200</div>
+    <div class="tile suit" style="grid-column:1;grid-row:7;--suit-bg:#f4d45e;--suit-ink:#987415" title="Diamond">♦</div>
+    <div class="tile" style="grid-column:2;grid-row:7;--district:#ffcf00" title="Yellow district">200</div>
+    <div class="tile" style="grid-column:3;grid-row:7;--district:#ffcf00" title="Yellow district">200</div>
+    <div class="tile venture" style="grid-column:4;grid-row:7;" title="Venture" role="img" aria-label="Venture">
+      <svg viewBox="0 0 72 72" aria-hidden="true"><g transform="rotate(-15 36 36)"><rect x="17" y="10" width="38" height="52" rx="3" fill="currentColor"/><text x="36" y="36" dominant-baseline="central" text-anchor="middle" fill="#f6a1d5" font-family="Arial, sans-serif" font-size="33" font-weight="700">?</text></g></svg>
+    </div>
+    <div class="tile" style="grid-column:5;grid-row:7;--district:#ffcf00" title="Yellow district">200</div>
+    <div class="tile" style="grid-column:6;grid-row:7;--district:#ffcf00" title="Yellow district">200</div>
+    <div class="tile suit" style="grid-column:7;grid-row:7;--suit-bg:#86c94d;--suit-ink:#336b1e" title="Club">♣</div>
   </main>
 </body>
 </html>
